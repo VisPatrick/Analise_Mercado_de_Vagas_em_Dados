@@ -39,3 +39,16 @@ Análise exploratória
 Estruturação de queries SQL
 Construção de KPIs estratégicos
 Storytelling com dados
+
+## Reprodução e segurança
+
+- Instale as dependências com `python -m pip install -r requirements.txt`.
+- Obtenha a base original de uma fonte autorizada e salve-a localmente em `dados/arquivo.csv`. A base original foi obtida no Kaggle, conforme confirmação do autor, e não está neste repositório. Uma possível fonte é [Jobs and Salaries in Data Science — Hummaam Qasim](https://www.kaggle.com/datasets/hummaamqaasim/jobs-in-data), cuja estrutura de colunas é compatível com o código. A identificação exata do dataset, sua versão e sua licença de redistribuição ainda precisam ser confirmadas; a indicação não constitui confirmação de procedência específica.
+- Execute `python analise.py/coleta_e_limpeza.py` na raiz do projeto. Também é possível indicar a entrada e a saída com `--entrada` e `--saida`.
+- Por padrão, a saída é gravada em `dados/local/arquivo_limpo.csv`, fora do versionamento. O script recusa sobrescrever arquivos existentes. A base tratada publicada em `dados/arquivo_limpo.csv` permanece preservada.
+- As consultas SQL utilizam a tabela `vagas_dados.arquivo_limpo`, que deve ser preparada em um banco de testes. Para consultas, utilize permissões apenas de leitura.
+- Não versione credenciais, dados privados ou arquivos de configuração locais. Revise alterações em arquivos já rastreados antes de publicar.
+
+## Limitações metodológicas
+
+Os resultados descrevem a amostra analisada, não necessariamente a totalidade do mercado de trabalho. As conclusões e os indicadores publicados precisam ser reavaliados em uma revisão metodológica, incluindo a classificação de senioridade, o tratamento de cargos sem tradução e a comparação salarial entre moedas. A base e os dashboards atuais não foram recalculados nesta atualização.

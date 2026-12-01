@@ -1,7 +1,23 @@
+import argparse
+from pathlib import Path
+
 import pandas as pd
 
+BASE_DIR = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description="Limpeza da base de vagas em dados")
+parser.add_argument("--entrada", type=Path, default=BASE_DIR / "dados" / "arquivo.csv")
+parser.add_argument("--saida", type=Path, default=BASE_DIR / "dados" / "local" / "arquivo_limpo.csv")
+args = parser.parse_args()
+
+if not args.entrada.is_file():
+    parser.error("Base de entrada ausente. Informe o caminho com --entrada.")
+if args.entrada.resolve() == args.saida.resolve():
+    parser.error("A entrada e a saida devem ser arquivos diferentes.")
+if args.saida.exists():
+    parser.error("O arquivo de saida ja existe. Escolha outro caminho com --saida.")
+
 # Obtendo os dados
-ENDERECO_DADOS = r"C:\Users\Patrick Nascimento\Desktop\Portfólio de Analista de Dados\Projeto_02_Vagas_Dados\dados\arquivo.csv"
+ENDERECO_DADOS = args.entrada
 df = pd.read_csv(ENDERECO_DADOS)
 
 df.columns
@@ -131,6 +147,7 @@ df_limpo = df_limpo[(df_limpo['salario'] >= limite_inferior) & (df_limpo['salari
 
 
 # Salvar o arquivo limpo
-ENDERECO_SALVAR = r"C:\Users\Patrick Nascimento\Desktop\Portfólio de Analista de Dados\Projeto_02_Vagas_Dados\dados\arquivo_limpo.csv"
-df_limpo.to_csv(ENDERECO_SALVAR, index=False)
+ENDERECO_SALVAR = args.saida
+ENDERECO_SALVAR.parent.mkdir(parents=True, exist_ok=True)
+df_limpo.to_csv(ENDERECO_SALVAR, index=False, mode="x")
 print('Arquivo salvo com sucesso!')
