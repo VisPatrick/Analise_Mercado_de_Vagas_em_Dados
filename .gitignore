@@ -1,0 +1,24 @@
+# Credenciais e configuracoes locais
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.bak
+*.sql.gz
+
+# Python e ferramentas locais
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Dados nao revisados e resultados locais
+/dados/arquivo.csv
+/dados/local/
+/dados/privado/
+/dados/*.csv
+!/dados/arquivo_limpo.csv
